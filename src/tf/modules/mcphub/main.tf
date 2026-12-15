@@ -91,7 +91,7 @@ resource "zitadel_application_oidc" "mcphub" {
   org_id     = one(data.zitadel_organizations.default.ids)
 
   name                      = "MCPHub"
-  redirect_uris             = ["${local.application_url}/api/auth/better/oauth2/callback/zitadel"]
+  redirect_uris             = ["${local.application_url}/api/auth/better/callback/zitadel"]
   response_types            = ["OIDC_RESPONSE_TYPE_CODE"]
   grant_types               = ["OIDC_GRANT_TYPE_AUTHORIZATION_CODE"]
   post_logout_redirect_uris = [local.application_url]
