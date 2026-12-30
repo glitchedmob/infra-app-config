@@ -39,6 +39,13 @@ module "isp_monitoring" {
   kubernetes_auth_path    = module.openbao.kubernetes_auth_path
 }
 
+module "network_monitoring" {
+  source = "./modules/network-monitoring"
+
+  applications_mount_path = module.openbao.applications_mount_path
+  kubernetes_auth_path    = module.openbao.kubernetes_auth_path
+}
+
 module "sparky" {
   source = "./modules/sparky"
 
